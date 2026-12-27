@@ -11,7 +11,7 @@ public class Main extends ApplicationAdapter {
     private SpriteBatch batch;
     private Texture backgroundTexture;
     private Player player;
-
+//teeeeeee
     @Override
     public void create() {
         batch = new SpriteBatch();

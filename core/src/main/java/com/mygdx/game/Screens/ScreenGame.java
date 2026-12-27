@@ -16,13 +16,11 @@ public class ScreenGame implements Screen {
     private Player player;
 
     Main main;
-    boolean isGameOver;
-    int gamePoints;
 
     public ScreenGame(Main main) {
         this.main = main;
 
-        // Инициализируем отрисовщик и загружаем текстуры
+
         batch = new SpriteBatch();
         backgroundTexture = new Texture("background.png"); // Укажи имя файла фона
         playerTexture = new Texture("player.png");         // Укажи имя файла игрока

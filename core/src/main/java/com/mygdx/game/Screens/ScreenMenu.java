@@ -3,8 +3,8 @@ package com.mygdx.game.Screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.math.Vector3;
-import com.badlogic.gdx.scenes.scene2d.ui.TextButton;
 import com.badlogic.gdx.utils.ScreenUtils;
+import com.mygdx.game.Components.TextButton;
 import com.mygdx.game.Settings.Main;
 
 
@@ -17,26 +17,20 @@ public class ScreenMenu implements Screen {
         this.main = main;
         buttonStart = new TextButton(400, 400, "start");
         buttonExit = new TextButton(400, 200, "exit");
-
     }
 
     @Override
-    public void show() {
-
-    }
+    public void show() { }
 
     @Override
     public void render(float delta) {
         if (Gdx.input.justTouched()) {
-
             Vector3 touch = main.camera.unproject(
                 new Vector3(Gdx.input.getX(), Gdx.input.getY(), 0)
             );
-
             if (buttonStart.isHit((int) touch.x, (int) touch.y)) {
-                myGdxGame.setScreen(myGdxGame.screenGame);
+                main.setScreen(main.screenGame); // исправлено с myGdxGame на main
             }
-
             if (buttonExit.isHit((int) touch.x, (int) touch.y)) {
                 Gdx.app.exit();
             }
@@ -45,36 +39,27 @@ public class ScreenMenu implements Screen {
         ScreenUtils.clear(1, 0, 0, 1);
         main.camera.update();
         main.batch.setProjectionMatrix(main.camera.combined);
+
         main.batch.begin();
-        background.draw(main.batch);
         buttonStart.draw(main.batch);
         buttonExit.draw(main.batch);
         main.batch.end();
     }
 
     @Override
-    public void resize(int width, int height) {
-
-    }
+    public void resize(int width, int height) { }
 
     @Override
-    public void pause() {
-
-    }
+    public void pause() { }
 
     @Override
-    public void resume() {
-
-    }
+    public void resume() { }
 
     @Override
-    public void hide() {
-
-    }
+    public void hide() { }
 
     @Override
     public void dispose() {
-        background.dispose();
         buttonStart.dispose();
         buttonExit.dispose();
     }

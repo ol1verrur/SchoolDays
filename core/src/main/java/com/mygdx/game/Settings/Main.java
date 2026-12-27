@@ -7,7 +7,7 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.mygdx.game.Screens.ScreenMenu;
 
 public class Main extends Game {
-    private SpriteBatch batch;
+    public SpriteBatch batch;
     public OrthographicCamera camera;
     public ScreenGame screenGame;
     public ScreenMenu screenMenu;
